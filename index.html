@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Little Christmas Magic, from Nuella</title>
 <meta name="description" content="A little Christmas wish, just for you. Open your card.">
-<meta name="theme-color" content="#0a1130">
+<meta name="theme-color" content="#170a2e">
 <meta property="og:url" content="https://favouratane-ella.github.io/christmas-wish/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A little Christmas wish, just for you">
@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0a1130;--cream:#f8f1de;--ink:#2c2a3a;--gold:#e8c478;--glow:#ffe3a1;--red:#8e2f36;--green:#1d4a3c;
+:root{--night:#170a2e;--cream:#f8f1de;--ink:#2c2a3a;--gold:#d7bdf5;--glow:#ffe3a1;--red:#5b2a86;--green:#1d4a3c;
   --serif:"Cormorant Garamond",Georgia,serif;--body:"Lora",Georgia,serif;--hand:"Dancing Script",cursive}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
-body{background:radial-gradient(120% 80% at 50% 100%,#3a4479,#141f4d 45%,var(--night));color:var(--cream);font-family:var(--body);-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 80% at 50% 100%,#5b3591,#2c1656 45%,var(--night));color:var(--cream);font-family:var(--body);-webkit-tap-highlight-color:transparent}
 canvas#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 main{position:fixed;inset:0;margin:auto;max-width:480px;max-height:900px}
 .page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
@@ -33,8 +33,8 @@ h1,h2{font-family:var(--serif);font-weight:600;line-height:1.1}
 .hand{font-family:var(--hand);color:var(--glow)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:8px}
-.pill{border:1px solid rgba(232,196,120,.7);border-radius:99px;padding:10px 22px;font-family:var(--serif);font-size:1.1rem;background:rgba(10,17,48,.55)}
-.pill.solid{background:linear-gradient(#f3d79a,#d9ad5c);color:#2b1c10;border-color:#f7e2ad;font-weight:600}
+.pill{border:1px solid rgba(215,189,245,.7);border-radius:99px;padding:10px 22px;font-family:var(--serif);font-size:1.1rem;background:rgba(35,15,70,.6)}
+.pill.solid{background:linear-gradient(#e2cdfa,#bb95ea);color:#2a0f4a;border-color:#eadbfc;font-weight:600}
 
 /* envelope */
 #envPage{justify-content:center;gap:28px;padding-bottom:40px}
@@ -57,7 +57,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-rad
 /* storybook arch */
 .art{flex:1;min-height:0;width:100%;display:flex;justify-content:center;margin:4px 0 12px}
 .arch{position:relative;height:100%;max-height:500px;aspect-ratio:4/5;max-width:100%;border-radius:999px 999px 18px 18px;overflow:hidden;
-  border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(10,17,48,.9),0 0 0 7px rgba(232,196,120,.5),0 0 50px rgba(255,205,120,.22)}
+  border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(23,10,46,.9),0 0 0 7px rgba(215,189,245,.55),0 0 50px rgba(255,205,120,.22)}
 .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scale(1.045)}}
 .star{position:absolute;left:50%;top:15%;width:22%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 10px #ffe3a1) drop-shadow(0 0 24px #ffc766);animation:shine 3.4s ease-in-out infinite}
@@ -67,7 +67,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-rad
 
 /* film */
 .film h2{font-size:1.8rem;font-style:italic;font-weight:500}
-.screen{position:relative;height:100%;aspect-ratio:4/5;max-width:100%;border:8px solid #3b241a;outline:2px solid var(--gold);border-radius:14px;overflow:hidden;background:#0a1130;box-shadow:0 0 50px rgba(255,205,120,.25);align-self:center}
+.screen{position:relative;height:100%;aspect-ratio:4/5;max-width:100%;border:8px solid #3d1a5f;outline:2px solid var(--gold);border-radius:14px;overflow:hidden;background:#0a1130;box-shadow:0 0 50px rgba(255,205,120,.25);align-self:center}
 .screen video{width:100%;height:100%;object-fit:cover;display:block}
 .play{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9%;gap:10px}
 .play[hidden]{display:none}
@@ -77,7 +77,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-rad
 /* letter pages */
 .paper{flex:1;min-height:0;width:100%;overflow-y:auto;color:var(--ink);background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   border-radius:14px;box-shadow:0 0 0 5px rgba(248,241,222,.18),0 20px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;padding:6px}
-.inner{margin:auto 0;flex-shrink:0;border:1px solid rgba(142,47,54,.3);border-radius:10px;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 20px;gap:14px}
+.inner{margin:auto 0;flex-shrink:0;border:1px solid rgba(91,42,134,.3);border-radius:10px;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 20px;gap:14px}
 .paper h2{color:var(--red);font-size:clamp(1.7rem,7vw,2.1rem)}
 .paper p{font-size:clamp(.98rem,4.1vw,1.1rem);line-height:1.68;max-width:24em}
 .paper svg{width:84px;height:52px;flex-shrink:0}
@@ -122,7 +122,7 @@ nav .pill{min-width:92px}
       <svg class="flap" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true">
         <path d="M2 0 H358 L196 138 Q180 152 164 138Z" fill="#efe0bb" stroke="#c9ad75" stroke-width="1.5"/></svg>
       <button class="seal" id="seal" aria-label="Open your card">
-        <svg viewBox="0 0 100 100"><path d="M50 4C66 2 72 14 84 18C97 26 92 38 96 50C100 66 86 70 82 82C72 96 62 92 50 96C34 100 28 88 18 82C4 72 9 62 5 50C1 34 14 28 18 18C28 5 38 7 50 4Z" fill="#8e2f36"/><circle cx="50" cy="50" r="33" fill="none" stroke="#6d1f27" stroke-width="4"/><path d="M50 22Q53 47 78 50Q53 53 50 78Q47 53 22 50Q47 47 50 22Z" fill="#f3d79a"/></svg>
+        <svg viewBox="0 0 100 100"><path d="M50 4C66 2 72 14 84 18C97 26 92 38 96 50C100 66 86 70 82 82C72 96 62 92 50 96C34 100 28 88 18 82C4 72 9 62 5 50C1 34 14 28 18 18C28 5 38 7 50 4Z" fill="#6b2fa0"/><circle cx="50" cy="50" r="33" fill="none" stroke="#4d1d78" stroke-width="4"/><path d="M50 22Q53 47 78 50Q53 53 50 78Q47 53 22 50Q47 47 50 22Z" fill="#f3d79a"/></svg>
       </button>
     </div>
     <p class="for hand" id="for"></p>
