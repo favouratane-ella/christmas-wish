@@ -98,7 +98,7 @@ nav .pill{min-width:92px}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(248,241,222,.3)}
 .dots i.on{background:var(--glow);box-shadow:0 0 8px var(--glow)}
 #music{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:9;font-size:.95rem;padding:6px 14px}
-@media (max-height:620px){.inner{padding:14px 16px;gap:10px}.cover p{font-size:1rem}.paper p{font-size:.93rem;line-height:1.5}.paper svg{display:none}}
+@media (max-height:680px){.inner{padding:14px 16px;gap:10px}.cover p{font-size:1rem}.paper p{font-size:.93rem;line-height:1.5}.paper svg{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.2s!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -151,15 +151,21 @@ nav .pill{min-width:92px}
     </div>
   </section>
 
+  <section class="page" id="personal">
+    <div class="paper"><div class="inner">
+      <svg viewBox="0 0 84 52" aria-hidden="true"><path d="M42 44C22 32 24 12 34 12Q41 12 42 20Q43 12 50 12C60 12 62 32 42 44Z" fill="#5b2a86"/></svg>
+      <h2 id="mineTitle"></h2>
+      <div id="mine" style="display:contents"></div>
+    </div></div>
+  </section>
+
   <section class="page">
     <div class="paper"><div class="inner">
       <svg viewBox="0 0 84 52" aria-hidden="true"><path d="M42 34C28 8 6 14 4 24C16 20 16 34 26 30C28 40 36 36 42 34ZM42 34C56 8 78 14 80 24C68 20 68 34 58 30C56 40 48 36 42 34Z" fill="#1d4a3c"/><g fill="#8e2f36"><circle cx="37" cy="36" r="5"/><circle cx="47" cy="36" r="5"/><circle cx="42" cy="28" r="5"/></g></svg>
-      <h2 id="mineTitle">What truly matters</h2>
-      <div id="mine" style="display:contents">
+      <h2>What truly matters</h2>
       <p>Christmas has a way of slowing me down long enough to notice what I nearly missed. I am still here. You are still here.</p>
       <p>Somewhere in this year there was laughter, a shared meal, a message that came at the right time, a prayer that held. Small things, maybe. They were never small to me.</p>
       <p>Thank you for being one of the people who make life mean something. I am so grateful for you.</p>
-      </div>
     </div></div>
   </section>
 
@@ -200,7 +206,7 @@ nav .pill{min-width:92px}
       <svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48Q4-5 34 0Q4 5 0 48Q-4 5-34 0Q-4-5 0-48Z" fill="#fff3c9"/></svg>
     </div></div>
     <h2>May the light that shone over Bethlehem shine over your home.<br><em>“The Lord bless thee, and keep thee.”</em> <small>Numbers 6:24 (KJV)</small></h2>
-    <p class="hand">Merry Christmas, my dear.</p>
+    <p class="hand" id="bye">Merry Christmas, my dear.</p>
     <div class="actions">
       <button class="pill" id="again">▶ Watch the film again</button>
       <button class="pill" id="closeCard">Close the card</button>
@@ -216,8 +222,16 @@ nav .pill{min-width:92px}
 <audio id="carol" src="assets/carol.m4a" loop preload="none"></audio>
 
 <script src="people.js"></script>
-<script>
+<script type="module">
 const $ = s => document.querySelector(s);
+// a personal link (#c=code) adds that person's own page
+const person = await findPerson();
+if (!person) $('#personal').remove();
+else {
+  $('#mineTitle').textContent = person.title;
+  $('#mine').replaceChildren(...person.message.map(t => Object.assign(document.createElement('p'), {textContent: t})));
+  $('#bye').textContent = 'Merry Christmas, ' + person.name + '.';
+}
 const pages = [...document.querySelectorAll('.page')];
 const nav = $('#nav'), dots = $('#dots'), film = $('#film'), carol = $('#carol'), music = $('#music');
 const FILM = pages.indexOf($('#filmPage'));
@@ -225,14 +239,8 @@ let cur = 0, wantMusic = false, opening = false;
 
 pages.slice(1).forEach(() => dots.appendChild(document.createElement('i')));
 
-// personal link: add #to=Name to the end of the address
-const to = new URLSearchParams(location.hash.slice(1)).get('to');
-const person = to && typeof PEOPLE === 'object' ? PEOPLE[to.trim().toLowerCase()] : null;
-if (to) $('#for').textContent = 'for ' + (person?.name || to).slice(0, 30);
-if (person?.message?.length) {
-  $('#mineTitle').textContent = 'Dear ' + person.name;
-  $('#mine').replaceChildren(...person.message.map(t => Object.assign(document.createElement('p'), {textContent: t})));
-}
+const to = person?.name || new URLSearchParams(location.hash.slice(1)).get('to');
+if (to) $('#for').textContent = 'for ' + to.slice(0, 30);
 addEventListener('hashchange', () => location.reload());
 
 function syncMusic() {
