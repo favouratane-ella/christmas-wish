@@ -154,10 +154,12 @@ nav .pill{min-width:92px}
   <section class="page">
     <div class="paper"><div class="inner">
       <svg viewBox="0 0 84 52" aria-hidden="true"><path d="M42 34C28 8 6 14 4 24C16 20 16 34 26 30C28 40 36 36 42 34ZM42 34C56 8 78 14 80 24C68 20 68 34 58 30C56 40 48 36 42 34Z" fill="#1d4a3c"/><g fill="#8e2f36"><circle cx="37" cy="36" r="5"/><circle cx="47" cy="36" r="5"/><circle cx="42" cy="28" r="5"/></g></svg>
-      <h2>What truly matters</h2>
+      <h2 id="mineTitle">What truly matters</h2>
+      <div id="mine" style="display:contents">
       <p>Christmas has a way of slowing me down long enough to notice what I nearly missed. I am still here. You are still here.</p>
       <p>Somewhere in this year there was laughter, a shared meal, a message that came at the right time, a prayer that held. Small things, maybe. They were never small to me.</p>
       <p>Thank you for being one of the people who make life mean something. I am so grateful for you.</p>
+      </div>
     </div></div>
   </section>
 
@@ -213,6 +215,7 @@ nav .pill{min-width:92px}
 </nav>
 <audio id="carol" src="assets/carol.m4a" loop preload="none"></audio>
 
+<script src="people.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const pages = [...document.querySelectorAll('.page')];
@@ -224,7 +227,13 @@ pages.slice(1).forEach(() => dots.appendChild(document.createElement('i')));
 
 // personal link: add #to=Name to the end of the address
 const to = new URLSearchParams(location.hash.slice(1)).get('to');
-if (to) $('#for').textContent = 'for ' + to.slice(0, 30);
+const person = to && typeof PEOPLE === 'object' ? PEOPLE[to.trim().toLowerCase()] : null;
+if (to) $('#for').textContent = 'for ' + (person?.name || to).slice(0, 30);
+if (person?.message?.length) {
+  $('#mineTitle').textContent = 'Dear ' + person.name;
+  $('#mine').replaceChildren(...person.message.map(t => Object.assign(document.createElement('p'), {textContent: t})));
+}
+addEventListener('hashchange', () => location.reload());
 
 function syncMusic() {
   const filmPlaying = !film.paused && !film.ended;
